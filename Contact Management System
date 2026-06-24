@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    string name[10], phone[10];
+    int n = 0, choice;
+
+    do {
+        cout << "\n1. Add Contact\n2. View Contacts\n3. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "Enter Name: ";
+            cin >> name[n];
+            cout << "Enter Phone: ";
+            cin >> phone[n];
+            n++;
+        }
+        else if (choice == 2) {
+            cout << "\nContact List:\n";
+            for (int i = 0; i < n; i++) {
+                cout << name[i] << " - " << phone[i] << endl;
+            }
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}
