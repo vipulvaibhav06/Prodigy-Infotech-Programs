@@ -1,0 +1,33 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of products: ";
+    cin >> n;
+
+    ofstream file("products.csv");
+    file << "Name,Price,Rating\n";
+
+    string name;
+    float price, rating;
+
+    for(int i = 1; i <= n; i++) {
+        cout << "\nProduct Name: ";
+        cin >> name;
+
+        cout << "Price: ";
+        cin >> price;
+
+        cout << "Rating: ";
+        cin >> rating;
+
+        file << name << "," << price << "," << rating << "\n";
+    }
+
+    file.close();
+
+    cout << "\nData saved successfully!";
+    return 0;
+}
